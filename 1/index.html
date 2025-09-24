@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-разработка - Практические задания</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Практические задания по веб-разработке</h1>
+        
+        <!-- Задание 1-2: Форма регистрации -->
+        <section class="task-section">
+            <h2>1-2. Форма регистрации</h2>
+            <form id="registrationForm" class="registration-form">
+                <div class="form-group">
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            <div id="registrationMessage"></div>
+        </section>
+
+        <!-- Задание 3: AJAX запрос -->
+        <section class="task-section">
+            <h2>3. AJAX запрос к JSONPlaceholder</h2>
+            <button id="loadPosts">Загрузить посты</button>
+            <div id="postsContainer"></div>
+        </section>
+
+        <!-- Задание 4 + Проект: To-Do List -->
+        <section class="task-section">
+            <h2>4. Задачи в LocalStorage + Проект: To-Do List</h2>
+            <div class="todo-app">
+                <div class="todo-input">
+                    <input type="text" id="todoInput" placeholder="Новая задача">
+                    <button id="addTodo">Добавить</button>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="active">Активные</button>
+                    <button class="filter-btn" data-filter="completed">Выполненные</button>
+                </div>
+                <ul id="todoList"></ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

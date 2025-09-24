@@ -1,0 +1,172 @@
+/* Основные цвета как в оригинале */
+:root {
+    --primary-blue: #2563eb;
+    --primary-blue-dark: #1e40af;
+    --primary-blue-light: #3b82f6;
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--blue-50);
+}
+
+.server-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid var(--gray-200);
+    background: white;
+}
+.server-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+    border-color: var(--primary-blue-light);
+}
+.server-card.selected {
+    border-color: var(--primary-blue) !important;
+    background-color: var(--blue-50);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.config-card {
+    transition: all 0.3s ease;
+    border: 1px solid var(--gray-200);
+    background: white;
+}
+.config-card.selected {
+    border-color: var(--primary-blue) !important;
+    background-color: var(--blue-50);
+}
+
+.price-display {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blue-900);
+}
+
+.option-item, .service-item {
+    background-color: var(--gray-50);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--gray-200);
+}
+
+.quantity-input {
+    width: 80px;
+}
+
+.modal-backdrop {
+    background-color: rgba(0,0,0,0.5);
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    font-weight: 500;
+}
+.btn-primary:hover {
+    background-color: var(--blue-700);
+    border-color: var(--blue-700);
+}
+
+.btn-success {
+    background-color: #059669;
+    border-color: #059669;
+}
+.btn-success:hover {
+    background-color: #047857;
+    border-color: #047857;
+}
+
+.btn-info {
+    background-color: #0891b2;
+    border-color: #0891b2;
+}
+.btn-info:hover {
+    background-color: #0e7490;
+    border-color: #0e7490;
+}
+
+.card-header.bg-primary {
+    background-color: var(--blue-900) !important;
+}
+
+.card-header.bg-success {
+    background-color: #059669 !important;
+}
+
+.card-header.bg-info {
+    background-color: #0891b2 !important;
+}
+
+.text-primary {
+    color: var(--primary-blue) !important;
+}
+
+.text-success {
+    color: #059669 !important;
+}
+
+.text-info {
+    color: #0891b2 !important;
+}
+
+.text-warning {
+    color: #d97706 !important;
+}
+
+.bg-light {
+    background-color: var(--gray-50) !important;
+}
+
+.bg-warning.bg-opacity-10 {
+    background-color: rgba(217, 119, 6, 0.1) !important;
+}
+
+.alert-info {
+    background-color: var(--blue-50);
+    border-color: var(--blue-200);
+    color: var(--blue-900);
+}
+
+/* Стили для кастомного тарифа */
+.custom-component-card {
+    border: 1px solid var(--gray-200);
+    background: white;
+    transition: all 0.3s ease;
+}
+.custom-component-card:hover {
+    border-color: var(--primary-blue-light);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.custom-price {
+    font-weight: 600;
+    color: var(--blue-900);
+}
+
+.custom-total-card {
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--blue-100) 100%);
+    border: 1px solid var(--blue-200);
+}
