@@ -242,9 +242,9 @@ function createOptionsAndServices(config) {
                 <div class="col-12">
                     <div class="option-item">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="option-${option.id}" 
+                            <input class="form-check-input" type="checkbox" id="option-${config.id}-${option.id}" 
                                    onchange="toggleOption('${option.id}', ${option.price}, '${option.unit || 'мес'}', this.checked)">
-                            <label class="form-check-label w-100" for="option-${option.id}">
+                            <label class="form-check-label w-100" for="option-${config.id}-${option.id}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <span>${option.label}</span>
                                     <span class="text-primary fw-bold">+${option.price.toLocaleString('ru-RU')} ₽/${option.unit || 'мес'}</span>
@@ -270,17 +270,17 @@ function createOptionsAndServices(config) {
                 <div class="col-12">
                     <div class="service-item">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="service-${service.id}" 
+                            <input class="form-check-input" type="checkbox" id="service-${config.id}-${service.id}" 
                                    onchange="toggleService('${service.id}', ${service.price}, '${service.unit || 'мес'}', this.checked)">
-                            <label class="form-check-label w-100" for="service-${service.id}">
+                            <label class="form-check-label w-100" for="service-${config.id}-${service.id}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <span>${service.label}</span>
                                     <span class="text-primary fw-bold">${service.price.toLocaleString('ru-RU')} ₽/${service.unit || 'мес'}</span>
                                 </div>
                             </label>
                         </div>
-                        <div id="quantity-${service.id}" class="mt-2" style="display: none;">
-                            ${createQuantityInput(service)}
+                        <div id="quantity-${config.id}-${service.id}" class="mt-2" style="display: none;">
+                            ${createQuantityInput(service, config.id)}
                         </div>
                     </div>
                 </div>
@@ -292,7 +292,7 @@ function createOptionsAndServices(config) {
     return html;
 }
 
-function createQuantityInput(service) {
+function createQuantityInput(service, configId) {
     if (service.id === 'srk') {
         return `
             <div class="d-flex align-items-center">
@@ -363,14 +363,14 @@ function toggleService(serviceId, price, unit, checked) {
             quantity: quantity 
         });
         
-        // Показываем поле количества
-        const quantityDiv = document.getElementById(`quantity-${serviceId}`);
+        // Показываем поле количества для текущей конфигурации
+        const quantityDiv = document.getElementById(`quantity-${calculatorState.configId}-${serviceId}`);
         if (quantityDiv) quantityDiv.style.display = 'block';
     } else {
         calculatorState.services = calculatorState.services.filter(srv => srv.id !== serviceId);
         
-        // Скрываем поле количества
-        const quantityDiv = document.getElementById(`quantity-${serviceId}`);
+        // Скрываем поле количества для текущей конфигурации
+        const quantityDiv = document.getElementById(`quantity-${calculatorState.configId}-${serviceId}`);
         if (quantityDiv) quantityDiv.style.display = 'none';
     }
     updateTotalCost();
